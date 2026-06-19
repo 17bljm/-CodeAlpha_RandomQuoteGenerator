@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Random Quote Generator — CodeAlpha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;min-height:100vh;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;color:#fff}
+.box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:2.5rem 2rem;max-width:560px;width:100%;text-align:center;backdrop-filter:blur(10px)}
+.label{font-size:11px;letter-spacing:.15em;color:#aaa;margin-bottom:1.5rem;text-transform:uppercase}
+.quote{font-size:22px;line-height:1.7;font-style:italic;color:#fff;margin-bottom:1.5rem}
+.author{font-size:15px;color:#e0b0ff;margin-bottom:2rem}
+.category{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;background:rgba(255,255,255,0.1);color:#ccc;margin-bottom:2rem}
+.btn{padding:12px 28px;border:none;border-radius:10px;font-size:15px;cursor:pointer;margin:6px;transition:all .2s}
+.btn-primary{background:#7c4dff;color:#fff}
+.btn-primary:hover{background:#6a3de8;transform:scale(1.03)}
+.btn-secondary{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.btn-secondary:hover{background:rgba(255,255,255,0.18)}
+.toast{margin-top:14px;font-size:13px;color:#b0ffb0;min-height:18px}
+.divider{width:60px;height:2px;background:#7c4dff;margin:0 auto 1.5rem}
+select{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:14px;margin-bottom:1.5rem;cursor:pointer}
+select option{background:#1a1a2e;color:#fff}
+</style>
+</head>
+<body>
+<div class="box">
+  <p class="label">✨ Quote of the moment</p>
+  <div class="divider"></div>
+  <p class="quote" id="q-text">"The only way to do great work is to love what you do."</p>
+  <p class="author" id="q-author">— Steve Jobs</p>
+  <p class="category" id="q-cat">Motivation</p>
+  <br/>
+  <select id="q-filter" onchange="newQuote()">
+    <option value="all">All categories</option>
+    <option value="Motivation">Motivation</option>
+    <option value="Wisdom">Wisdom</option>
+    <option value="Life">Life</option>
+    <option value="Success">Success</option>
+  </select>
+  <br/>
+  <button class="btn btn-primary" onclick="newQuote()">🔄 New Quote</button>
+  <button class="btn btn-secondary" onclick="copyQuote()">📋 Copy</button>
+  <p class="toast" id="toast"></p>
+</div>
+
+<script>
+const quotes=[
+  {text:"The only way to do great work is to love what you do.",author:"Steve Jobs",cat:"Motivation"},
+  {text:"In the middle of difficulty lies opportunity.",author:"Albert Einstein",cat:"Wisdom"},
+  {text:"It does not matter how slowly you go as long as you do not stop.",author:"Confucius",cat:"Motivation"},
+  {text:"Life is what happens when you're busy making other plans.",author:"John Lennon",cat:"Life"},
+  {text:"The future belongs to those who believe in the beauty of their dreams.",author:"Eleanor Roosevelt",cat:"Success"},
+  {text:"Strive not to be a success, but rather to be of value.",author:"Albert Einstein",cat:"Success"},
+  {text:"You must be the change you wish to see in the world.",author:"Mahatma Gandhi",cat:"Wisdom"},
+  {text:"The best time to plant a tree was 20 years ago. The second best time is now.",author:"Chinese Proverb",cat:"Wisdom"},
+  {text:"An unexamined life is not worth living.",author:"Socrates",cat:"Life"},
+  {text:"Spread love everywhere you go.",author:"Mother Teresa",cat:"Life"},
+  {text:"Always remember that you are absolutely unique, just like everyone else.",author:"Margaret Mead",cat:"Life"},
+  {text:"The greatest glory in living lies not in never falling, but in rising every time we fall.",author:"Nelson Mandela",cat:"Motivation"},
+  {text:"In order to be irreplaceable one must always be different.",author:"Coco Chanel",cat:"Success"},
+  {text:"Life is either a daring adventure or nothing at all.",author:"Helen Keller",cat:"Life"},
+  {text:"Many of life's failures are people who did not realize how close they were to success when they gave up.",author:"Thomas Edison",cat:"Success"},
+  {text:"You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.",author:"Dr. Seuss",cat:"Motivation"},
+];
+let last=-1;
+function newQuote(){
+  const filter=document.getElementById('q-filter').value;
+  const pool=filter==='all'?quotes:quotes.filter(q=>q.cat===filter);
+  if(!pool.length)return;
+  let i;do{i=Math.floor(Math.random()*pool.length)}while(i===last&&pool.length>1);
+  last=i;
+  document.getElementById('q-text').textContent=`"${pool[i].text}"`;
+  document.getElementById('q-author').textContent=`— ${pool[i].author}`;
+  document.getElementById('q-cat').textContent=pool[i].cat;
+}
+function copyQuote(){
+  const txt=document.getElementById('q-text').textContent+' '+document.getElementById('q-author').textContent;
+  navigator.clipboard&&navigator.clipboard.writeText(txt);
+  const t=document.getElementById('toast');t.textContent='✅ Copied to clipboard!';setTimeout(()=>t.textContent='',2500);
+}
+</script>
+</body>
+</html>
